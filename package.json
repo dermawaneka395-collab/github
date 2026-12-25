@@ -1,0 +1,22 @@
+{
+  "name": "wins-autoorder-bot",
+  "version": "1.1.0",
+  "description": "Bot Telegram Auto Order & Multi-Tools (Rich Message, Custom Emoji, Colored Buttons)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js && node --check handlers/logger.js && node --check handlers/tgAccounts.js && node --check handlers/referral.js && node --check config.js && node --check emoji.js && node --check handlers/richMessage.js && node --check handlers/state.js && node --check handlers/catalog.js && node --check handlers/settings.js && node --check handlers/settingsAdmin.js && node --check handlers/panelProvisioner.js && node --check handlers/pakasir.js && node --check handlers/receipt.js && node --check handlers/orderHandler.js && node --check handlers/promoHandler.js && node --check handlers/toolsHandler.js && node --check handlers/cloudflare.js && node --check handlers/subdomain.js && node --check handlers/adminHandler.js && node --check database/db.js && node --check handlers/digitalocean.js && node --check handlers/vpsAdmin.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "axios": "^1.7.0",
+    "qrcode": "^1.5.4",
+    "ssh2": "^1.15.0",
+    "telegraf": "^4.16.3",
+    "telegram": "^2.26.22"
+  },
+  "license": "MIT"
+}
