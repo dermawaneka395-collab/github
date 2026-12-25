@@ -73,12 +73,11 @@ module.exports = {
   // Pakasir (QRIS otomatis) ada di dalam blok ini juga.
   payment: {
     methods: [
-      { name: 'DANA', number: '087835485298', holder: 'A/N EDWIN' },
-      { name: 'GOPAY', number: '0895386254577', holder: 'A/N EDWIN' },
-      { name: 'SEABANK', number: '901964248535', holder: 'A/N EDWIN' },
+      { name: 'DANA', number: '085189826650', holder: '' },
+      { name: 'GOPAY', number: '089672452409', holder: '' },
     ],
     // (opsional) URL gambar QRIS. Kosongkan jika tidak ada.
-    qrisImageUrl: 'https://files.catbox.moe/5t2v81.jpg',
+    qrisImageUrl: 'https://catbox.meymell.com/f/enTG.jpg',
     minTopup: 5000,
     maxTopup: 5000000,
 
@@ -154,24 +153,24 @@ module.exports = {
   //             owner tetap menerima notifikasi pembelian. Bayar transfer/QRIS tetap menunggu Setujui.
   // Isi price & link lalu restart bot. Daftar Harga otomatis mengikuti nilai di sini.
   menuProducts: [
-    { id: 'blutz_partner', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - Partner', description: 'Akses PT Func Blutz x Otax - Partner', price: 7000, link: '', type: 'link', instant: true },
-    { id: 'blutz_staf', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - Staf', description: 'Akses PT Func Blutz x Otax - Staf', price: 14000, link: '', type: 'link', instant: true },
-    { id: 'blutz_high_staf', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - High Staf', description: 'Akses PT Func Blutz x Otax - High Staf', price: 20000, link: '', type: 'link', instant: true },
-    { id: 'blutz_moderator', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - Moderator', description: 'Akses PT Func Blutz x Otax - Moderator', price: 28000, link: '', type: 'link', instant: true },
-    { id: 'blutz_all_akses', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - All Akses', description: 'Akses PT Func Blutz x Otax - All Akses', price: 38000, link: '', type: 'link', instant: true },
-    { id: 'kxa_partner', category: 'pt_func_kxa', name: 'PT Func KXA - Partner', description: 'Akses PT Func KXA - Partner function', price: 15000, link: '', type: 'link', instant: true },
-    { id: 'kxa_staf', category: 'pt_func_kxa', name: 'PT Func KXA - Staf', description: 'Akses PT Func KXA - Staf function', price: 25000, link: '', type: 'link', instant: true },
-    { id: 'kxa_high_staf', category: 'pt_func_kxa', name: 'PT Func KXA - High Staf', description: 'Akses PT Func KXA - High Staf function', price: 35000, link: '', type: 'link', instant: true },
-    { id: 'mp_app_otax', category: 'app_otax', name: 'App Otax', description: 'Akses grup App Otax', price: 0, link: '', type: 'link', instant: true },
+    { id: 'blutz_partner', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - Partner', description: 'Akses PT Func Blutz x Otax - Partner', price: 7000, link: 'https://t.me/+Re-Xbr7ySvEyNmRl', type: 'link', instant: true },
+    { id: 'blutz_staf', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - Staf', description: 'Akses PT Func Blutz x Otax - Staf', price: 14000, link: 'https://t.me/+Re-Xbr7ySvEyNmRl', type: 'link', instant: true },
+    { id: 'blutz_high_staf', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - High Staf', description: 'Akses PT Func Blutz x Otax - High Staf', price: 20000, link: 'https://t.me/+Re-Xbr7ySvEyNmRl', type: 'link', instant: true },
+    { id: 'blutz_moderator', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - Moderator', description: 'Akses PT Func Blutz x Otax - Moderator', price: 28000, link: 'https://t.me/+Re-Xbr7ySvEyNmRl', type: 'link', instant: true },
+    { id: 'blutz_all_akses', category: 'pt_func_blutz_otax', name: 'PT Func Blutz - All Akses', description: 'Akses PT Func Blutz x Otax - All Akses', price: 38000, link: 'https://t.me/+Re-Xbr7ySvEyNmRl', type: 'link', instant: true },
+    { id: 'kxa_partner', category: 'pt_func_kxa', name: 'PT Func KXA - Partner', description: 'Akses PT Func KXA - Partner function', price: 15000, link: 'https://t.me/+2jGj9ry1srtlNzg1', type: 'link', instant: true },
+    { id: 'kxa_staf', category: 'pt_func_kxa', name: 'PT Func KXA - Staf', description: 'Akses PT Func KXA - Staf function', price: 25000, link: 'https://t.me/+2jGj9ry1srtlNzg1', type: 'link', instant: true },
+    { id: 'kxa_high_staf', category: 'pt_func_kxa', name: 'PT Func KXA - High Staf', description: 'Akses PT Func KXA - High Staf function', price: 35000, link: 'https://t.me/+2jGj9ry1srtlNzg1', type: 'link', instant: true },
+    { id: 'mp_app_otax', category: 'app_otax', name: 'App Otax', description: 'Akses grup App Otax', price: 0, link: 'https://t.me/+CAf3_irL1DM2MDRl', type: 'link', instant: true },
     { id: 'mp_base_otax', category: 'base_otax', name: 'Base Otax', description: 'File Base Otax (zip)', price: 35000, type: 'file', instant: true },
-    { id: 'xfar_member', category: 'app_xfar', name: 'App Xfar - Member', description: 'Promo Akhir Tahun X Far - Member. Normal Rp15.000', price: 5000, link: '', type: 'link', instant: true },
-    { id: 'xfar_owner', category: 'app_xfar', name: 'App Xfar - Owner', description: 'Promo Akhir Tahun X Far - Owner. Normal Rp40.000', price: 12000, link: '', type: 'link', instant: true },
-    { id: 'xfar_developer', category: 'app_xfar', name: 'App Xfar - Developer', description: 'Promo Akhir Tahun X Far - Developer. Normal Rp70.000', price: 20000, link: '', type: 'link', instant: true },
-    { id: 'xfar_vip', category: 'app_xfar', name: 'App Xfar - VIP', description: 'Promo Akhir Tahun X Far - VIP. Normal Rp80.000', price: 30000, link: '', type: 'link', instant: true },
-    { id: 'xfar_core', category: 'app_xfar', name: 'App Xfar - Core', description: 'Promo Akhir Tahun X Far - Core. Normal Rp110.000', price: 25000, link: '', type: 'link', instant: true },
-    { id: 'xfar_all_akses', category: 'app_xfar', name: 'App Xfar - All Akses', description: 'Promo Akhir Tahun X Far - All Akses. Normal Rp200.000', price: 40000, link: '', type: 'link', instant: true },
-    { id: 'xfar_staff', category: 'app_xfar', name: 'App Xfar - Staff', description: 'Promo Akhir Tahun X Far - Staff. Normal Rp300.000', price: 80000, link: '', type: 'link', instant: true },
-    { id: 'mp_admin_channel', category: 'admin_channel', name: 'Admin Channel', description: 'Akses channel Admin. Hubungi @fsgnnt', price: 2000, link: '', type: 'link', instant: true },
+    { id: 'xfar_member', category: 'app_xfar', name: 'App Xfar - Member', description: 'Promo Akhir Tahun X Far - Member. Normal Rp15.000', price: 5000, link: 'https://t.me/+BIm4iAbsSOdlZWQ9', type: 'link', instant: true },
+    { id: 'xfar_owner', category: 'app_xfar', name: 'App Xfar - Owner', description: 'Promo Akhir Tahun X Far - Owner. Normal Rp40.000', price: 12000, link: 'https://t.me/+BIm4iAbsSOdlZWQ9', type: 'link', instant: true },
+    { id: 'xfar_developer', category: 'app_xfar', name: 'App Xfar - Developer', description: 'Promo Akhir Tahun X Far - Developer. Normal Rp70.000', price: 20000, link: 'https://t.me/+BIm4iAbsSOdlZWQ9', type: 'link', instant: true },
+    { id: 'xfar_vip', category: 'app_xfar', name: 'App Xfar - VIP', description: 'Promo Akhir Tahun X Far - VIP. Normal Rp80.000', price: 30000, link: 'https://t.me/+BIm4iAbsSOdlZWQ9', type: 'link', instant: true },
+    { id: 'xfar_core', category: 'app_xfar', name: 'App Xfar - Core', description: 'Promo Akhir Tahun X Far - Core. Normal Rp110.000', price: 25000, link: 'https://t.me/+BIm4iAbsSOdlZWQ9', type: 'link', instant: true },
+    { id: 'xfar_all_akses', category: 'app_xfar', name: 'App Xfar - All Akses', description: 'Promo Akhir Tahun X Far - All Akses. Normal Rp200.000', price: 40000, link: 'https://t.me/+BIm4iAbsSOdlZWQ9', type: 'link', instant: true },
+    { id: 'xfar_staff', category: 'app_xfar', name: 'App Xfar - Staff', description: 'Promo Akhir Tahun X Far - Staff. Normal Rp300.000', price: 80000, link: 'https://t.me/+BIm4iAbsSOdlZWQ9', type: 'link', instant: true },
+    { id: 'mp_admin_channel', category: 'admin_channel', name: 'Admin Channel', description: 'Akses channel Admin. Hubungi @fsgnnt', price: 2000, link: 'https://t.me/Fsgnnt', type: 'link', instant: true },
     { id: 'mp_darkverse', category: 'app_darkverse', name: 'App Darkverse', description: 'Akses grup App Darkverse', price: 0, link: '', type: 'link', instant: true },
   ],
 
