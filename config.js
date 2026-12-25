@@ -8,7 +8,7 @@
 
 module.exports = {
   // ---------- Identitas Bot ----------
-  botToken: '9141728147:AAF03i2DZarnDkrNPy-65UG6Pl1zzlT4aL8',
+  botToken: '9277156350:AAG8xNvRm1LnVllp565IchVTO4D2WpdD2sg',
   botName: 'Auto Order Hamster',
   storeName: 'Auto Order Hamster',
 
