@@ -21,6 +21,7 @@ const settings = require('./settings');
 const receipt = require('./receipt');
 const pakasir = require('./pakasir');
 const { e } = require('../emoji');
+const axios = require('axios');
 
 const { btn, kb } = rm;
 
@@ -269,7 +270,12 @@ async function showPay(ctx, order) {
   if (order.method === 'qris') {
     const q = settings.qris();
     try {
-      await ctx.telegram.sendPhoto(ctx.chat.id, q.fileId || q.url, {
+      let photo = q.fileId;
+      if (!photo) {
+        const res = await axios.get(q.url, { responseType: 'arraybuffer', timeout: 20000, maxContentLength: 10 * 1024 * 1024 });
+        photo = { source: Buffer.from(res.data), filename: 'qris.jpg' };
+      }
+      await ctx.telegram.sendPhoto(ctx.chat.id, photo, {
         caption: rm.t.qrisInfo(order.payAmount || order.total, order.id, label, order.uniqueCode),
         parse_mode: 'HTML',
         reply_markup: payKb(order),
