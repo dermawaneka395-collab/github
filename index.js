@@ -272,13 +272,9 @@ vpsAdmin.register(bot); // Pengaturan Bot -> VPS DigitalOcean (cek API, region, 
 orderHandler.register(bot);
 maintenance.start(bot); // timer: matikan maintenance otomatis saat estimasi habis
 promoHandler.register(bot);
-nokosHandler.register(bot); // Nokos otomatis (nomor virtual OTP)
-nokosHandler.start(bot);
 referral.register(bot); // Ajak Teman, Dapat Saldo
 tgAccounts.register(bot); // jual akun Telegram + OTP otomatis
 tgAccounts.start(bot);
-trialHandler.register(bot); // Free Panel Trial (1 user 1x klaim, auto-hapus setelah masa habis)
-trialHandler.start(bot);
 scheduledBroadcast.start(bot); // Broadcast terjadwal
 backup.start(bot); // Auto backup database ke owner + folder backups/
 ownerNotify.start(bot); // Laporan harian & peringatan stok menipis

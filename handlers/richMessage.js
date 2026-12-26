@@ -578,10 +578,7 @@ const k = {
         btn('Menu Produk', { data: 'menu:products', style: 'success', emoji: 'cart' }),
         btn('Menu Tools', { data: 'menu:tools', style: 'primary', emoji: 'tools' }),
       ],
-      // Menu Nokos (nomor OTP) & Free Panel tepat di bawah Menu Produk / Menu Tools; berpasangan bila keduanya aktif
       ...[
-        ...(settings.feature('nokos').enabled ? [btn('Menu Nokos', { data: 'menu:nokos', style: 'primary', emoji: 'proof' })] : []),
-        ...(settings.feature('freeTrial').enabled ? [btn('Panel Gratis', { data: 'menu:trial', style: 'success', emoji: 'gift' })] : []),
         ...(settings.feature('referral').enabled ? [btn('Kode Referral', { data: 'menu:referral', style: 'success', emoji: 'users' })] : []),
       ].map((b, i, all) => (i % 2 === 0 ? (all[i + 1] ? [b, all[i + 1]] : [b]) : null)).filter(Boolean),
       [
@@ -726,7 +723,7 @@ const k = {
 
   wallet: () =>
     kb([
-      [btn('Top Up Saldo', { data: 'topup:start', style: 'success', emoji: 'plus' })],
+      [btn('Deposit via QRIS', { data: 'topup:start', style: 'success', emoji: 'proof' })],
       [btn('Kembali', { data: 'menu:main', emoji: 'back' })],
     ]),
 
@@ -1200,16 +1197,14 @@ const t = {
     );
   },
 
-  /** Halaman pembayaran QRIS (dikirim sebagai caption foto QRIS). */
+  /** Caption foto QRIS: HTML biasa (tanpa tabel), karena caption dikirim langsung ke Telegram. */
   qrisInfo(total, orderId, label = 'Total Bayar', code) {
     return (
-      `${title('money', 'Pembayaran QRIS')}\n` +
-      table('receipt', 'Detail Tagihan QRIS', [
-        [`${e('receipt')} ID Order`, `<code>${orderId}</code>`],
-        [`${e('star')} ${label}`, `<b>${rupiah(total)}</b>${code ? ` <i>(kode unik ${code})</i>` : ''}`],
-      ]) +
-      `\n${e('info')} Scan QRIS di atas dengan e-wallet / m-banking, bayar <b>PERSIS ${rupiah(total)}</b>. Nominal beda = tidak bisa dicek / ditolak.\n` +
-      `${e('proof')} Setelah bayar, <b>kirim foto bukti pembayaran</b> di chat ini.`
+      `${e('money')} <b>Pembayaran QRIS</b>\n\n` +
+      `${e('receipt')} ID Order: <code>${orderId}</code>\n` +
+      `${e('star')} ${label}: <b>${rupiah(total)}</b>${code ? ` <i>(kode unik ${code})</i>` : ''}\n\n` +
+      `${e('info')} Scan QRIS di atas, bayar <b>PERSIS ${rupiah(total)}</b>. Nominal beda = tidak bisa dicek / ditolak.\n` +
+      `${e('proof')} Setelah bayar, <b>kirim foto bukti pembayaran</b> di chat ini. Saldo masuk setelah owner mengonfirmasi.`
     );
   },
 

@@ -77,21 +77,8 @@ module.exports = {
       { name: 'GOPAY', number: '089672452409', holder: '' },
     ],
     // (opsional) URL gambar QRIS. Kosongkan jika tidak ada.
-    qrisImageUrl: 'https://catbox.meymell.com/f/enTG.jpg',
     minTopup: 5000,
     maxTopup: 5000000,
-
-    // ---------- Pakasir (QRIS otomatis, tanpa webhook) ----------
-    // Daftar & buat Proyek di https://pakasir.com lalu isi project + apiKey. Kosong = fitur nonaktif.
-    pakasir: {
-      enabled: true,
-      project: '', // slug proyek, mis. 'wins-store'
-      apiKey: '', // API key proyek
-      baseUrl: 'https://app.pakasir.com',
-      method: 'qris',
-      pollMs: 8000, // jeda cek status (ms), minimal 4000
-      timeoutMs: 20000,
-    },
   },
 
   // ---------- Struk Belanja Otomatis ke Channel ----------

@@ -24,12 +24,15 @@ function payment() {
 
 /** QRIS: foto upload (fileId) atau URL gambar. Default: config.payment.qrisImageUrl. */
 function qris() {
-  return { fileId: '', url: config.payment?.qrisImageUrl || '' };
+  const o = S().qris || {};
+  if (o.fileId) return { fileId: o.fileId, path: '' };
+  const file = require('path').join(__dirname, '..', 'assets', 'qris.jpg');
+  return { fileId: '', path: require('fs').existsSync(file) ? file : '' };
 }
 
 const hasQris = () => {
   const q = qris();
-  return !!(q.fileId || q.url);
+  return !!(q.fileId || q.path);
 };
 
 /** Override banner dari admin (atau null bila memakai config.js). */

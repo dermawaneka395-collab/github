@@ -21,7 +21,6 @@ const settings = require('./settings');
 const receipt = require('./receipt');
 const pakasir = require('./pakasir');
 const { e } = require('../emoji');
-const axios = require('axios');
 
 const { btn, kb } = rm;
 
@@ -253,9 +252,8 @@ const payKb = (order) => {
     rows.push([btn(order.type === 'topup' ? 'Batalkan' : 'Batalkan Order', { data: `ord:cancel:${order.id}`, style: 'danger', emoji: 'close' })]);
     return kb(rows);
   }
-  if (pakasir.enabled()) rows.push([btn('Bayar Otomatis (QRIS)', { data: `ord:auto:${order.id}`, style: 'success', emoji: 'money' })]);
   if (order.method === 'qris') {
-    if (settings.payment().methods.length) rows.push([btn('Transfer / E-Wallet', { data: `ord:manual:${order.id}`, style: 'primary', emoji: 'money' })]);
+    if (order.type !== 'topup' && settings.payment().methods.length) rows.push([btn('Transfer / E-Wallet', { data: `ord:manual:${order.id}`, style: 'primary', emoji: 'money' })]);
   } else if (settings.hasQris()) {
     rows.push([btn('Bayar QRIS', { data: `ord:qris:${order.id}`, style: 'success', emoji: 'proof' })]);
   }
@@ -270,11 +268,7 @@ async function showPay(ctx, order) {
   if (order.method === 'qris') {
     const q = settings.qris();
     try {
-      let photo = q.fileId;
-      if (!photo) {
-        const res = await axios.get(q.url, { responseType: 'arraybuffer', timeout: 20000, maxContentLength: 10 * 1024 * 1024 });
-        photo = { source: Buffer.from(res.data), filename: 'qris.jpg' };
-      }
+      const photo = q.fileId || { source: q.path };
       await ctx.telegram.sendPhoto(ctx.chat.id, photo, {
         caption: rm.t.qrisInfo(order.payAmount || order.total, order.id, label, order.uniqueCode),
         parse_mode: 'HTML',
@@ -284,6 +278,9 @@ async function showPay(ctx, order) {
       return;
     } catch (err) {
       console.error('[QRIS] gagal kirim foto:', err.description || err.message);
+      if (order.type === 'topup') {
+        return rm.show(ctx, `${e('warning')} QRIS belum bisa dikirim. Coba lagi nanti atau hubungi owner.`, payKb(order));
+      }
       order.method = 'manual'; // QRIS bermasalah -> tampilkan rekening transfer
       db.save();
     }
@@ -476,9 +473,6 @@ async function markOwnerMessage(ctx, suffix) {
 
 // ---------- Registrasi ----------
 function register(bot) {
-  // Pantau pembayaran Pakasir di latar belakang (aktif hanya bila config.pakasir diisi)
-  const timer = setInterval(() => pollPakasir(bot.telegram).catch((err) => console.error('[Pakasir]', err.message)), pakasir.pollMs());
-  if (timer.unref) timer.unref();
 
   // ===== Menu Produk: pilih kategori =====
   bot.action('menu:products', async (ctx) => {
@@ -781,6 +775,7 @@ function register(bot) {
 
   bot.action('topup:start', async (ctx) => {
     await ctx.answerCbQuery().catch(() => {});
+    if (!settings.hasQris()) return rm.toast(ctx, 'QRIS belum diatur owner', true);
     state.set(ctx.from.id, 'topup.amount');
     const { minTopup, maxTopup } = settings.payment();
     await rm.show(
@@ -957,7 +952,7 @@ async function onTopupAmount(ctx) {
     subtotal: amount,
     discount: 0,
     total: amount,
-    method: 'manual',
+    method: 'qris',
     status: 'pending',
     createdAt: Date.now(),
     items: [],
